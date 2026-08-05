@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#7c2d12">
+<title>PKN Kelas X — Penerapan Pancasila dalam Konteks Berbangsa</title>
+<style>
+:root{
+  --bg:#fff7ed;--surface:#ffffff;--surface2:#ffedd5;--text:#292524;--muted:#78716c;
+  --primary:#c2410c;--primary2:#ea580c;--secondary:#0f766e;--gold:#f59e0b;
+  --border:#fed7aa;--ok:#15803d;--bad:#b91c1c;--shadow:0 16px 40px rgba(124,45,18,.12);
+}
+[data-theme="dark"]{
+  --bg:#17120f;--surface:#231b17;--surface2:#30231c;--text:#fff7ed;--muted:#c7b8ad;
+  --primary:#fb923c;--primary2:#f97316;--secondary:#2dd4bf;--gold:#fbbf24;
+  --border:#4a3428;--ok:#4ade80;--bad:#f87171;--shadow:0 18px 44px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Welcome */
+#welcome{height:100vh;display:grid;grid-template-columns:1.1fr .9fr;background:
+radial-gradient(circle at 12% 20%,rgba(245,158,11,.22),transparent 28%),
+radial-gradient(circle at 86% 82%,rgba(15,118,110,.18),transparent 30%),var(--bg)}
+.hero{padding:clamp(32px,6vw,90px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.badge{display:inline-flex;width:max-content;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:var(--surface2);color:var(--primary);font-weight:800;font-size:13px;border:1px solid var(--border)}
+.hero h1{font-size:clamp(42px,6vw,78px);line-height:.98;margin:22px 0 18px;max-width:850px;letter-spacing:-.04em}
+.hero h1 span{color:var(--primary)}
+.hero p{font-size:clamp(16px,1.5vw,21px);line-height:1.6;color:var(--muted);max-width:760px;margin:0}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero-points span{background:var(--surface);padding:10px 12px;border-radius:12px;border:1px solid var(--border);box-shadow:0 7px 20px rgba(124,45,18,.06);font-weight:700;font-size:14px}
+.login-wrap{display:grid;place-items:center;padding:34px}
+.login-card{width:min(450px,100%);background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.garuda-mark{width:72px;height:72px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,var(--gold),#f97316);box-shadow:0 12px 28px rgba(234,88,12,.25)}
+.login-card h2{text-align:center;margin:0 0 8px;font-size:26px}
+.login-card>p{text-align:center;color:var(--muted);margin:0 0 24px}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-weight:800;font-size:13px}
+.field input,.field select,.reflection-box textarea{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:13px;padding:13px 14px;outline:none}
+.field input:focus,.field select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.primary-btn{border:0;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:white;font-weight:900;padding:14px 18px;box-shadow:0 10px 22px rgba(194,65,12,.23)}
+.primary-btn:hover{transform:translateY(-1px)}
+.login-card .primary-btn{width:100%;margin-top:8px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px;text-align:center}
+
+/* App shell */
+#app{height:100vh;display:grid;grid-template-columns:265px 1fr;grid-template-rows:72px 1fr}
+.sidebar{grid-row:1/3;background:linear-gradient(180deg,#7c2d12,#9a3412 55%,#134e4a);color:white;padding:20px 14px;display:flex;flex-direction:column;overflow:hidden}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 18px}
+.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.14);font-size:24px}
+.brand strong{display:block;font-size:15px}.brand small{opacity:.72}
+.nav{display:grid;gap:6px;overflow:auto;padding-right:2px}
+.nav button{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;border:0;background:transparent;color:rgba(255,255,255,.79);font-weight:750;text-align:left}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.15);color:white}
+.nav button .ico{font-size:19px;width:23px;text-align:center}
+.sidebar-bottom{margin-top:auto;padding:14px 8px 4px}
+.mini-progress{height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:8px 0}
+.mini-progress i{display:block;height:100%;width:0;background:#fde68a;border-radius:99px;transition:.4s}
+.sidebar-bottom small{opacity:.78}
+.topbar{grid-column:2;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:15px}
+.menu-toggle{display:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:9px 11px}
+.breadcrumb h2{font-size:18px;margin:0}.breadcrumb small{color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}
+.icon-btn{width:40px;height:40px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;display:grid;place-items:center}
+.user-pill{display:flex;align-items:center;gap:9px;background:var(--surface2);border:1px solid var(--border);padding:7px 11px;border-radius:13px;font-size:13px;font-weight:800}
+.avatar{width:30px;height:30px;border-radius:10px;background:var(--primary);color:white;display:grid;place-items:center}
+.main{grid-column:2;overflow:hidden;padding:20px;background:var(--bg)}
+.page{height:100%;overflow:auto;padding:2px 4px 42px;animation:fade .22s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin:5px 0 18px}
+.page-header h1{font-size:clamp(24px,3vw,38px);margin:0 0 7px;letter-spacing:-.025em}.page-header p{margin:0;color:var(--muted);line-height:1.55;max-width:830px}
+.chapter-chip{white-space:nowrap;background:var(--surface2);border:1px solid var(--border);color:var(--primary);font-weight:850;border-radius:999px;padding:8px 12px;font-size:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 8px 24px rgba(124,45,18,.06);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.callout{border-left:5px solid var(--primary);background:var(--surface2);border-radius:4px 16px 16px 4px;padding:17px 18px;line-height:1.65}
+.callout strong{color:var(--primary)}
+.stat{display:flex;align-items:center;gap:13px}.stat-icon{width:50px;height:50px;border-radius:15px;background:var(--surface2);display:grid;place-items:center;font-size:25px}.stat b{display:block;font-size:21px}.stat span{font-size:13px;color:var(--muted)}
+.section-title{font-size:20px;margin:26px 0 12px}.section-title:first-child{margin-top:0}
+.next-row{display:flex;justify-content:flex-end;margin-top:18px}.secondary-btn{border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font-weight:850;padding:12px 16px}.secondary-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Values */
+.value-map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch}
+.value-node{position:relative;border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:17px 13px;text-align:center;min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.2s}
+.value-node:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--primary)}
+.value-num{width:42px;height:42px;border-radius:50%;background:var(--primary);color:white;display:grid;place-items:center;font-weight:950;font-size:19px;margin-bottom:10px}
+.value-node h3{font-size:14px;margin:0 0 7px}.value-node p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.link-band{margin:14px 0;background:linear-gradient(90deg,var(--primary),var(--gold),var(--secondary));height:7px;border-radius:99px;position:relative}
+.link-band:after{content:"Kelima sila saling menjiwai dan tidak diterapkan secara terpisah";position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800;color:var(--muted)}
+
+/* Sila explorer */
+.sila-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.sila-tab{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:13px;padding:11px 8px;font-weight:850;font-size:12px}
+.sila-tab.active{background:var(--primary);border-color:var(--primary);color:white}
+.sila-detail{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:stretch}
+.sila-visual{border-radius:18px;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--surface2),var(--bg));border:1px dashed var(--border);font-size:72px;min-height:255px}
+.sila-visual span{display:block;font-size:13px;font-weight:850;margin-top:9px;color:var(--muted)}
+.sila-copy h2{margin:0 0 8px;color:var(--primary)}.sila-copy>p{line-height:1.65;color:var(--muted)}
+.two-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.list-box{border-radius:15px;padding:14px;background:var(--surface2);border:1px solid var(--border)}.list-box h4{margin:0 0 8px}.list-box ul{margin:0;padding-left:18px;line-height:1.65;font-size:14px}
+
+/* Activities */
+.case-card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);margin:10px 0}
+.case-number{width:38px;height:38px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-weight:950;color:var(--primary)}
+.case-card p{margin:0 0 10px;line-height:1.55}.case-card select{border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);padding:10px;width:min(340px,100%)}
+.feedback{font-size:13px;font-weight:750;margin-top:8px;min-height:20px}.correct{color:var(--ok)}.wrong{color:var(--bad)}
+.score-chip{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-weight:900;color:var(--primary)}
+.scenario{padding:20px;border-radius:18px;background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--border)}
+.scenario h3{margin-top:0}.option-list{display:grid;gap:10px;margin-top:14px}.choice-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:13px;padding:13px;text-align:left;line-height:1.45}.choice-btn:hover{border-color:var(--primary)}.choice-btn.selected{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}.choice-btn.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}.choice-btn.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.stepper{display:flex;gap:7px;margin-bottom:14px}.stepper i{height:7px;flex:1;border-radius:99px;background:var(--border)}.stepper i.on{background:var(--primary)}
+.equity-box{display:grid;grid-template-columns:1fr 1fr;gap:16px}.equity-choice{border:2px solid var(--border);border-radius:18px;padding:18px;background:var(--surface);text-align:center}.equity-choice:hover{border-color:var(--primary)}.equity-choice .big{font-size:52px}.equity-choice h3{margin:7px 0}.equity-choice p{color:var(--muted);line-height:1.5;font-size:14px}
+
+/* Quiz */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.quiz-progress{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;flex:1}.quiz-progress i{height:100%;display:block;background:var(--primary);width:0;transition:.3s}.quiz-meta{font-weight:900;white-space:nowrap}
+.question-card h2{font-size:22px;line-height:1.4}.answers{display:grid;gap:10px;margin:18px 0}.answer{border:1px solid var(--border);border-radius:14px;padding:13px 15px;background:var(--surface);color:var(--text);text-align:left;display:flex;gap:11px;align-items:flex-start}.answer-letter{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:900}.answer:hover{border-color:var(--primary)}.answer.selected{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--surface))}
+.quiz-nav{display:flex;justify-content:space-between;gap:10px}.quiz-nav button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Reflection/report */
+.reflection-box{margin:12px 0}.reflection-box label{display:block;font-weight:850;margin-bottom:7px}.reflection-box textarea{min-height:100px;resize:vertical;line-height:1.5}
+.commitment{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);padding:14px;border-radius:15px;border:1px solid var(--border);margin:15px 0}.commitment input{margin-top:3px;width:18px;height:18px;accent-color:var(--primary)}
+.report{max-width:900px;margin:auto}.report-banner{background:linear-gradient(135deg,#7c2d12,#c2410c,#0f766e);color:white;padding:26px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.report-score{width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.15);border:6px solid rgba(255,255,255,.35);display:grid;place-items:center;text-align:center;flex:0 0 auto}.report-score b{font-size:36px;display:block;line-height:1}.report-score small{opacity:.8}.report-table{width:100%;border-collapse:collapse;margin-top:16px}.report-table td,.report-table th{border-bottom:1px solid var(--border);padding:12px;text-align:left}.report-table th{color:var(--muted);font-size:13px}.report-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.toast{position:fixed;bottom:22px;right:22px;background:#292524;color:white;border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);z-index:1000;transform:translateY(80px);opacity:0;transition:.25s}.toast.show{transform:none;opacity:1}
+
+@media(max-width:1050px){.grid-5,.value-map{grid-template-columns:repeat(3,1fr)}.grid-3{grid-template-columns:1fr 1fr}.sila-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){
+  #welcome{grid-template-columns:1fr;overflow:auto}.hero{padding:36px 24px 15px}.login-wrap{padding:16px 22px 35px}.hero h1{font-size:44px}.hero-points{display:none}
+  #app{grid-template-columns:1fr;grid-template-rows:64px 1fr}.sidebar{position:fixed;z-index:50;left:-285px;top:0;bottom:0;width:270px;transition:.25s}.sidebar.open{left:0}.topbar,.main{grid-column:1}.menu-toggle{display:block}.user-pill span{display:none}.main{padding:14px}.grid-2,.grid-3,.grid-5{grid-template-columns:1fr}.value-map{grid-template-columns:1fr 1fr}.sila-detail{grid-template-columns:1fr}.sila-visual{min-height:150px}.two-list,.equity-box{grid-template-columns:1fr}.page-header{display:block}.chapter-chip{display:inline-flex;margin-top:10px}.report-banner{align-items:flex-start}.report-score{width:92px;height:92px}.link-band:after{white-space:normal;text-align:center;width:90%}
+}
+@media(max-width:520px){.value-map,.sila-tabs{grid-template-columns:1fr}.hero h1{font-size:38px}.hero p{font-size:16px}.topbar{padding:0 12px}.breadcrumb small{display:none}.report-banner{display:block}.report-score{margin:18px auto 0}.report-actions{flex-direction:column}.report-actions button{width:100%}}
+@media print{
+  body{overflow:visible;background:white;color:#111}.sidebar,.topbar,.page:not(#hasil),.report-actions{display:none!important}#app{display:block;height:auto}.main{display:block;padding:0;overflow:visible}.page#hasil{display:block!important;overflow:visible}.report-banner{color:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<section id="welcome">
+  <div class="hero">
+    <span class="badge">🇮🇩 Pendidikan Pancasila • Kelas X</span>
+    <h1>Pancasila <span>dalam Tindakan</span></h1>
+    <p>Pelajari cara menerapkan nilai Pancasila ketika memperlakukan orang lain, menyelesaikan perbedaan, bermusyawarah, dan membagi kesempatan secara adil.</p>
+    <div class="hero-points">
+      <span>🧭 Eksplorasi 5 Sila</span><span>🎭 Studi Kasus</span><span>🗣️ Simulasi Musyawarah</span><span>🏆 Evaluasi Otomatis</span>
+    </div>
+  </div>
+  <div class="login-wrap">
+    <form class="login-card" id="startForm">
+      <div class="garuda-mark">🦅</div>
+      <h2>Mulai Pembelajaran</h2>
+      <p>Isi identitas untuk menyimpan progres pada perangkat ini.</p>
+      <div class="field"><label for="studentName">Nama peserta didik</label><input id="studentName" maxlength="60" placeholder="Contoh: Siti Rahma" required></div>
+      <div class="field"><label for="studentClass">Kelas</label><select id="studentClass" required><option value="">Pilih kelas</option><option>X-A</option><option>X-B</option><option>X-C</option><option>X-D</option><option>X-E</option><option>X-F</option><option value="X">Kelas X lainnya</option></select></div>
+      <button class="primary-btn" type="submit">Masuk ke Materi →</button>
+      <div class="note">Bekerja secara offline. Data hanya disimpan di browser perangkat ini.</div>
+    </form>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-icon">🦅</div><div><strong>Pancasila Hidup</strong><small>PKN Kelas X</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-page="beranda" class="active"><span class="ico">🏠</span>Beranda</button>
+      <button data-page="peta"><span class="ico">🧭</span>Peta Nilai</button>
+      <button data-page="sila"><span class="ico">⭐</span>Eksplorasi Lima Sila</button>
+      <button data-page="kasus"><span class="ico">🎭</span>Studi Kasus</button>
+      <button data-page="musyawarah"><span class="ico">🗣️</span>Lab Musyawarah</button>
+      <button data-page="keadilan"><span class="ico">⚖️</span>Tantangan Keadilan</button>
+      <button data-page="evaluasi"><span class="ico">📝</span>Evaluasi</button>
+      <button data-page="refleksi"><span class="ico">💡</span>Refleksi</button>
+      <button data-page="hasil"><span class="ico">🏆</span>Hasil Belajar</button>
+    </nav>
+    <div class="sidebar-bottom"><small>Progres pembelajaran</small><div class="mini-progress"><i id="sideProgress"></i></div><small id="progressText">0% selesai</small></div>
+  </aside>
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <div class="breadcrumb"><h2 id="topTitle">Beranda</h2><small>Bab 1 • Penerapan Pancasila dalam Konteks Berbangsa</small></div>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">🌙</button><button class="icon-btn" id="resetBtn" title="Reset progres" aria-label="Reset progres">↻</button><div class="user-pill"><div class="avatar" id="avatar">A</div><span id="userName">Peserta Didik</span></div></div>
+  </header>
+  <main class="main">
+    <section class="page" id="beranda">
+      <div class="page-header"><div><h1>Pancasila Bukan Sekadar Hafalan</h1><p>Nilai Pancasila tampak melalui tindakan, cara menggunakan kekuasaan, cara menyelesaikan perbedaan, dan cara memberi kesempatan secara adil.</p></div><span class="chapter-chip">Pertemuan 2</span></div>
+      <div class="callout"><strong>Gagasan utama:</strong> seseorang belum dapat disebut menerapkan Pancasila hanya karena mampu menyebutkan kelima sila. Pancasila harus menjadi pedoman nyata dan diterapkan sebagai satu kesatuan.</div>
+      <h2 class="section-title">Tujuan Pembelajaran</h2>
+      <div class="grid-3">
+        <div class="card stat"><div class="stat-icon">🔎</div><div><b>Mengidentifikasi</b><span>contoh dan tantangan penerapan setiap sila.</span></div></div>
+        <div class="card stat"><div class="stat-icon">🧠</div><div><b>Menganalisis</b><span>masalah kehidupan sekolah dengan nilai Pancasila.</span></div></div>
+        <div class="card stat"><div class="stat-icon">🤝</div><div><b>Membiasakan</b><span>toleransi, musyawarah, persatuan, dan keadilan.</span></div></div>
+      </div>
+      <h2 class="section-title">Alur Belajar</h2>
+      <div class="grid-5">
+        <div class="card"><b>1. Pahami</b><p style="color:var(--muted);font-size:13px">Pancasila sebagai nilai hidup.</p></div><div class="card"><b>2. Jelajahi</b><p style="color:var(--muted);font-size:13px">Makna dan hubungan lima sila.</p></div><div class="card"><b>3. Terapkan</b><p style="color:var(--muted);font-size:13px">Pecahkan studi kasus.</p></div><div class="card"><b>4. Refleksikan</b><p style="color:var(--muted);font-size:13px">Nilai kebiasaan diri.</p></div><div class="card"><b>5. Evaluasi</b><p style="color:var(--muted);font-size:13px">Uji pemahaman.</p></div>
+      </div>
+      <div class="next-row"><button class="primary-btn goto" data-target="peta">Mulai Eksplorasi →</button></div>
+    </section>
+
+    <section class="page hidden" id="peta">
+      <div class="page-header"><div><h1>Peta Nilai Pancasila</h1><p>Kelima sila saling berhubungan. Penerapan satu sila tidak boleh bertentangan dengan sila lainnya.</p></div><span class="chapter-chip">Konsep Inti</span></div>
+      <div class="value-map">
+        <div class="value-node"><div class="value-num">1</div><h3>Ketuhanan Yang Maha Esa</h3><p>Kebebasan beribadah, toleransi, dan tidak memaksakan keyakinan.</p></div>
+        <div class="value-node"><div class="value-num">2</div><h3>Kemanusiaan yang Adil dan Beradab</h3><p>Menghormati martabat, hak, kebutuhan, dan perbedaan manusia.</p></div>
+        <div class="value-node"><div class="value-num">3</div><h3>Persatuan Indonesia</h3><p>Bekerja sama dalam keberagaman tanpa menyeragamkan perbedaan.</p></div>
+        <div class="value-node"><div class="value-num">4</div><h3>Kerakyatan dalam Permusyawaratan</h3><p>Mendengar alasan, memeriksa fakta, dan melibatkan pihak terdampak.</p></div>
+        <div class="value-node"><div class="value-num">5</div><h3>Keadilan Sosial</h3><p>Memberi kesempatan, perlindungan, dan manfaat secara layak.</p></div>
+      </div>
+      <div class="link-band"></div>
+      <div class="grid-2" style="margin-top:44px">
+        <div class="card"><h3>Contoh Keterkaitan</h3><p style="line-height:1.65;color:var(--muted)">Toleransi beragama harus menghormati martabat manusia. Persatuan tidak boleh dipakai untuk menekan kelompok yang berbeda. Musyawarah harus melibatkan semua pihak dan menghasilkan keputusan yang adil.</p></div>
+        <div class="card"><h3>Bahaya Penerapan Sepotong-sepotong</h3><p style="line-height:1.65;color:var(--muted)">Mengatasnamakan persatuan untuk membungkam kritik, mengatasnamakan mayoritas untuk memaksakan kehendak, atau menganggap adil berarti semua orang selalu mendapat bagian yang sama.</p></div>
+      </div>
+      <div class="next-row"><button class="primary-btn goto" data-target="sila">Jelajahi Setiap Sila →</button></div>
+    </section>
+
+    <section class="page hidden" id="sila">
+      <div class="page-header"><div><h1>Eksplorasi Lima Sila</h1><p>Pilih sila untuk melihat makna, contoh penerapan, dan tantangannya dalam kehidupan.</p></div><span class="chapter-chip" id="silaCounter">Sila 1 dari 5</span></div>
+      <div class="sila-tabs" id="silaTabs"></div>
+      <div class="card sila-detail">
+        <div class="sila-visual"><div><div id="silaEmoji">🙏</div><span id="silaTag">Toleransi</span></div></div>
+        <div class="sila-copy"><h2 id="silaTitle"></h2><p id="silaDesc"></p><div class="two-list"><div class="list-box"><h4>✅ Penerapan</h4><ul id="silaExamples"></ul></div><div class="list-box"><h4>⚠️ Tantangan</h4><ul id="silaChallenges"></ul></div></div></div>
+      </div>
+      <div class="next-row"><button class="primary-btn goto" data-target="kasus">Lanjut ke Studi Kasus →</button></div>
+    </section>
+
+    <section class="page hidden" id="kasus">
+      <div class="page-header"><div><h1>Studi Kasus: Nilai Apa yang Berkaitan?</h1><p>Pilih sila yang paling langsung berkaitan dengan setiap peristiwa. Beberapa peristiwa dapat berhubungan dengan lebih dari satu sila, tetapi pilih fokus utamanya.</p></div><span class="score-chip" id="caseScore">Skor: 0/8</span></div>
+      <div id="caseList"></div>
+      <div class="next-row" style="gap:10px"><button class="secondary-btn" id="resetCases">Ulangi</button><button class="primary-btn" id="checkCases">Periksa Jawaban</button></div>
+    </section>
+
+    <section class="page hidden" id="musyawarah">
+      <div class="page-header"><div><h1>Lab Musyawarah Kelas</h1><p>Simulasikan pengambilan keputusan tentang penggunaan gawai di kelas. Keputusan yang baik harus mendengar alasan, memeriksa fakta, dan mempertimbangkan dampak bagi semua pihak.</p></div><span class="score-chip" id="musScore">Skor: 0/4</span></div>
+      <div class="stepper" id="musSteps"></div>
+      <div class="scenario card" id="musScenario"></div>
+      <div class="next-row"><button class="primary-btn" id="musNext" disabled>Lanjut →</button></div>
+    </section>
+
+    <section class="page hidden" id="keadilan">
+      <div class="page-header"><div><h1>Tantangan Keadilan: Sama atau Sesuai Kebutuhan?</h1><p>Keadilan tidak selalu berarti semua orang menerima hal yang sama. Pilih tindakan yang membuat kesempatan belajar lebih setara.</p></div><span class="chapter-chip">Sila ke-2 & ke-5</span></div>
+      <div class="card"><h3>Situasi</h3><p style="line-height:1.65">Kelas akan melakukan presentasi digital. Seorang teman memiliki hambatan penglihatan sehingga kesulitan membaca teks berukuran kecil. Apa keputusan yang paling adil?</p></div>
+      <div class="equity-box" style="margin-top:15px">
+        <button class="equity-choice" data-equity="equal"><div class="big">🟰</div><h3>Semua Sama</h3><p>Semua siswa harus memakai ukuran huruf yang sama karena aturan harus berlaku seragam.</p></button>
+        <button class="equity-choice" data-equity="equity"><div class="big">⚖️</div><h3>Sesuai Kebutuhan</h3><p>Materi disiapkan dengan huruf lebih besar atau alat bantu agar ia dapat belajar setara.</p></button>
+      </div>
+      <div class="card hidden" id="equityFeedback" style="margin-top:15px"></div>
+      <h2 class="section-title">Prinsip Penting</h2>
+      <div class="grid-3"><div class="card"><b>Kesempatan setara</b><p style="color:var(--muted)">Setiap orang dapat ikut belajar dan berpartisipasi.</p></div><div class="card"><b>Bantuan proporsional</b><p style="color:var(--muted)">Dukungan diberikan sesuai hambatan dan kebutuhan.</p></div><div class="card"><b>Martabat dijaga</b><p style="color:var(--muted)">Bantuan tidak boleh merendahkan atau mengucilkan.</p></div></div>
+      <div class="next-row"><button class="primary-btn goto" data-target="evaluasi">Lanjut ke Evaluasi →</button></div>
+    </section>
+
+    <section class="page hidden" id="evaluasi">
+      <div class="page-header"><div><h1>Evaluasi Pemahaman</h1><p>Jawab 10 soal berdasarkan materi. Nilai minimal yang disarankan adalah 75.</p></div><span class="chapter-chip">10 Soal</span></div>
+      <div id="quizIntro" class="card" style="text-align:center;padding:35px"><div style="font-size:62px">📝</div><h2>Siap Menguji Pemahaman?</h2><p style="color:var(--muted);max-width:600px;margin:0 auto 20px;line-height:1.6">Pilih satu jawaban terbaik. Kamu dapat kembali ke soal sebelumnya sebelum mengumpulkan jawaban.</p><button class="primary-btn" id="startQuiz">Mulai Evaluasi</button></div>
+      <div id="quizBox" class="hidden"><div class="quiz-top"><div class="quiz-progress"><i id="quizProgress"></i></div><span class="quiz-meta" id="quizMeta">1 / 10</span></div><div class="card question-card"><h2 id="questionText"></h2><div class="answers" id="answers"></div><div class="quiz-nav"><button class="secondary-btn" id="prevQuestion">← Sebelumnya</button><button class="primary-btn" id="nextQuestion">Berikutnya →</button></div></div></div>
+      <div id="quizResult" class="card hidden" style="text-align:center"></div>
+    </section>
+
+    <section class="page hidden" id="refleksi">
+      <div class="page-header"><div><h1>Refleksi Pribadi</h1><p>Gunakan Pancasila sebagai alat untuk membaca dan memperbaiki kehidupan di sekitar kita.</p></div><span class="chapter-chip">Jujur & Spesifik</span></div>
+      <div class="card">
+        <div class="reflection-box"><label for="ref1">1. Perilaku apa di lingkungan sekolah yang paling jelas mencerminkan Pancasila?</label><textarea id="ref1" placeholder="Tuliskan contoh nyata dan sila yang berkaitan..."></textarea></div>
+        <div class="reflection-box"><label for="ref2">2. Masalah apa di sekitar kita yang menunjukkan nilai Pancasila belum diterapkan dengan baik?</label><textarea id="ref2" placeholder="Jelaskan masalah dan dampaknya..."></textarea></div>
+        <div class="reflection-box"><label for="ref3">3. Kebiasaan pribadi apa yang dapat kamu ubah agar lebih sesuai dengan Pancasila?</label><textarea id="ref3" placeholder="Tuliskan satu perubahan yang dapat dilakukan mulai sekarang..."></textarea></div>
+        <label class="commitment"><input type="checkbox" id="commitCheck"><span><b>Komitmen tindakan:</b> Saya bersedia menghargai perbedaan, memeriksa informasi sebelum menyebarkannya, mendengar pendapat orang lain, dan tidak mengambil hak teman.</span></label>
+        <div class="next-row"><button class="primary-btn" id="saveReflection">Simpan Refleksi</button></div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="hasil">
+      <div class="page-header"><div><h1>Hasil Belajar</h1><p>Ringkasan progres, skor aktivitas, evaluasi, dan refleksi.</p></div><span class="chapter-chip">Laporan Peserta Didik</span></div>
+      <div class="report">
+        <div class="report-banner"><div><small>PENDIDIKAN PANCASILA • KELAS X</small><h2 style="margin:6px 0" id="reportName">Nama Peserta Didik</h2><div id="reportClass">Kelas X</div><p style="margin:15px 0 0;opacity:.8">Penerapan Pancasila dalam Konteks Berbangsa</p></div><div class="report-score"><div><b id="finalScore">0</b><small>Nilai Akhir</small></div></div></div>
+        <div class="card" style="margin-top:16px"><table class="report-table"><thead><tr><th>Komponen</th><th>Hasil</th><th>Status</th></tr></thead><tbody><tr><td>Studi Kasus</td><td id="reportCases">0/8</td><td id="statusCases">Belum</td></tr><tr><td>Lab Musyawarah</td><td id="reportMus">0/4</td><td id="statusMus">Belum</td></tr><tr><td>Tantangan Keadilan</td><td id="reportEquity">Belum</td><td id="statusEquity">Belum</td></tr><tr><td>Evaluasi</td><td id="reportQuiz">0</td><td id="statusQuiz">Belum</td></tr><tr><td>Refleksi</td><td id="reportReflection">Belum disimpan</td><td id="statusReflection">Belum</td></tr></tbody></table></div>
+        <div class="card" style="margin-top:16px"><h3>Catatan Capaian</h3><p id="achievementNote" style="line-height:1.65;color:var(--muted)">Selesaikan aktivitas untuk memperoleh catatan capaian.</p></div>
+        <div class="report-actions"><button class="secondary-btn" id="exportBtn">Unduh Data</button><button class="primary-btn" id="printBtn">Cetak / Simpan PDF</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast">Tersimpan</div>
+<script>
+(function(){
+'use strict';
+const STORAGE='pkn-x-pancasila-konteks-v1';
+const pages=['beranda','peta','sila','kasus','musyawarah','keadilan','evaluasi','refleksi','hasil'];
+const titles={beranda:'Beranda',peta:'Peta Nilai',sila:'Eksplorasi Lima Sila',kasus:'Studi Kasus',musyawarah:'Lab Musyawarah',keadilan:'Tantangan Keadilan',evaluasi:'Evaluasi',refleksi:'Refleksi',hasil:'Hasil Belajar'};
+const defaults={name:'',className:'',theme:'light',visited:['beranda'],caseScore:0,casesDone:false,musScore:0,musDone:false,equityDone:false,equityCorrect:false,quizAnswers:Array(10).fill(null),quizScore:0,quizDone:false,reflection:{a:'',b:'',c:'',commit:false},reflectionDone:false};
+let state=load();
+let currentPage='beranda';
+let silaIndex=0;
+let musIndex=0,musSelected=null;
+let quizIndex=0;
+
+const silaData=[
+{title:'Ketuhanan Yang Maha Esa',emoji:'🙏',tag:'Iman & Toleransi',desc:'Bangsa Indonesia percaya kepada Tuhan Yang Maha Esa. Setiap orang harus memperoleh ruang yang aman untuk menjalankan agama dan kepercayaannya.',examples:['Beribadah sesuai ajaran masing-masing','Menjaga ketenangan ketika orang lain beribadah','Tidak mengejek keyakinan orang lain','Bekerja sama dalam kegiatan kemanusiaan tanpa membedakan agama'],challenges:['Intoleransi','Gangguan terhadap ibadah','Kebencian berbasis agama','Memaksakan pandangan atau keyakinan']},
+{title:'Kemanusiaan yang Adil dan Beradab',emoji:'🤲',tag:'Martabat Manusia',desc:'Setiap manusia memiliki harkat dan martabat. Perbedaan identitas, kondisi ekonomi, kemampuan, atau keadaan fisik tidak mengurangi nilai seseorang.',examples:['Menolak perundungan dan kekerasan','Memberi perlakuan sesuai hak dan kebutuhan','Membantu teman agar dapat belajar setara','Bersikap santun dan bertanggung jawab'],challenges:['Diskriminasi','Penghinaan dan ujaran kebencian','Kekerasan atau perundungan','Mengabaikan kebutuhan orang yang memiliki hambatan']},
+{title:'Persatuan Indonesia',emoji:'🤝',tag:'Bersatu dalam Keberagaman',desc:'Persatuan bukan berarti menyeragamkan semua perbedaan. Keberagaman suku, bahasa, agama, budaya, dan daerah harus menjadi kekuatan untuk bekerja sama.',examples:['Bekerja sama lintas kelompok','Menghargai budaya daerah lain','Menjaga fasilitas umum','Menolak provokasi dan bahasa yang memecah belah'],challenges:['Saling menghujat karena perbedaan','Menghasut kelompok lain','Merasa kelompok sendiri paling berhak','Menyebarkan informasi yang memecah belah']},
+{title:'Kerakyatan dalam Permusyawaratan/Perwakilan',emoji:'🗣️',tag:'Musyawarah Bijaksana',desc:'Keputusan bersama ditempuh melalui musyawarah. Peserta perlu mendengar alasan, memeriksa fakta, menghormati pendapat, dan memikirkan dampak bagi semua pihak.',examples:['Menyusun jadwal piket bersama','Mendengar semua pihak yang terdampak','Menghormati pendapat yang tidak terpilih','Melaksanakan keputusan bersama secara bertanggung jawab'],challenges:['Antikritik','Memaksakan kehendak','Tidak memberi kesempatan berbicara','Keputusan dibuat tanpa pihak yang terdampak']},
+{title:'Keadilan Sosial bagi Seluruh Rakyat Indonesia',emoji:'⚖️',tag:'Kesempatan yang Layak',desc:'Setiap orang perlu memperoleh kesempatan, perlindungan, dan manfaat secara layak. Pembagian yang adil mempertimbangkan hak, kemampuan, dan kebutuhan.',examples:['Membagi tugas secara proporsional','Memberi akses belajar yang setara','Menggunakan fasilitas secara tertib','Memastikan kegiatan tidak hanya menguntungkan kelompok tertentu'],challenges:['Pilih kasih','Eksploitasi','Kesempatan pendidikan dibatasi','Mengambil hak orang lain']}
+];
+
+const cases=[
+{text:'Saat teman berbeda agama sedang beribadah, beberapa siswa sengaja membuat kegaduhan.',answer:1,why:'Sila pertama menuntut penghormatan terhadap ibadah dan keyakinan orang lain.'},
+{text:'Seorang siswa dikucilkan karena keadaan ekonomi keluarganya.',answer:2,why:'Sila kedua melindungi harkat dan martabat manusia tanpa diskriminasi.'},
+{text:'Pesan provokatif yang menghina budaya daerah lain beredar di grup kelas.',answer:3,why:'Sila ketiga mengajarkan persatuan, menghargai budaya lain, dan menolak provokasi.'},
+{text:'Ketua kelas membuat jadwal piket sendiri tanpa mendengar anggota kelas.',answer:4,why:'Sila keempat menuntut keputusan bersama dan keterlibatan pihak yang terdampak.'},
+{text:'Tugas kelompok selalu dibebankan kepada satu siswa, sedangkan anggota lain hanya mencantumkan nama.',answer:5,why:'Sila kelima menuntut pembagian tugas dan manfaat secara proporsional.'},
+{text:'Seorang teman dengan hambatan tertentu diberi alat bantu agar dapat mengikuti pembelajaran setara.',answer:2,why:'Sila kedua menekankan perlakuan sesuai hak dan kebutuhan untuk menjaga martabat.'},
+{text:'Hasil musyawarah berbeda dari pendapatmu, tetapi prosesnya terbuka dan semua pihak telah didengar.',answer:4,why:'Sila keempat mengajarkan menghormati dan melaksanakan keputusan bersama.'},
+{text:'Siswa dari berbagai latar belakang bekerja bersama menjaga kebersihan fasilitas sekolah.',answer:3,why:'Sila ketiga tampak dalam kerja sama lintas kelompok dan menjaga fasilitas bersama.'}
+];
+
+const musData=[
+{q:'Langkah awal ketika muncul perbedaan pendapat tentang penggunaan gawai adalah...',opts:['Ketua kelas langsung menetapkan larangan','Mengumpulkan pendapat dan kebutuhan semua pihak','Membiarkan kelompok terbesar menentukan','Menyindir pihak yang berbeda pendapat'],correct:1,explain:'Musyawarah harus memberi kesempatan berbicara dan melibatkan pihak yang terdampak.'},
+{q:'Setelah mendengar pendapat, tindakan yang paling tepat adalah...',opts:['Memilih pendapat teman terdekat','Memeriksa fakta tentang manfaat, risiko, dan aturan sekolah','Mengabaikan data karena keputusan harus cepat','Mengulang pendapat sendiri sampai diterima'],correct:1,explain:'Hikmat kebijaksanaan memerlukan alasan dan fakta, bukan kedekatan atau dominasi.'},
+{q:'Usulan keputusan yang paling mempertimbangkan semua pihak adalah...',opts:['Gawai bebas dipakai kapan saja','Semua gawai disita sepanjang hari tanpa pengecualian','Gawai digunakan hanya untuk kegiatan belajar dengan aturan dan pengawasan yang disepakati','Hanya siswa tertentu yang boleh membawa gawai karena lebih dipercaya'],correct:2,explain:'Keputusan ini menimbang manfaat, risiko, kebutuhan belajar, dan tanggung jawab bersama.'},
+{q:'Ketika pendapatmu tidak dipilih, sikap yang sesuai Pancasila adalah...',opts:['Menolak melaksanakan keputusan','Mengajak teman menggagalkan keputusan','Tetap dihormati, menerima hasil, dan menjalankan keputusan bersama','Keluar dari kelompok'],correct:2,explain:'Pihak yang pendapatnya tidak dipilih tetap dihormati dan bersedia melaksanakan keputusan bersama.'}
+];
+
+const quiz=[
+{q:'Pancasila disebut sebagai nilai yang hidup karena...',a:['cukup dihafalkan saat ujian','menjadi pedoman nyata dalam tindakan dan keputusan','hanya digunakan dalam upacara','berlaku bagi pejabat saja'],c:1,e:'Pancasila harus tampak dalam kehidupan, bukan hanya dihafalkan.'},
+{q:'Penerapan Pancasila secara utuh berarti...',a:['setiap sila digunakan secara terpisah','memilih sila yang paling mudah','kelima sila saling menjiwai dan tidak bertentangan','sila kelima lebih penting dari sila lain'],c:2,e:'Kelima sila merupakan satu kesatuan.'},
+{q:'Perilaku yang sesuai sila pertama adalah...',a:['memaksakan keyakinan','menjaga ketenangan ketika orang lain beribadah','mengejek ritual agama lain','menolak kerja kemanusiaan lintas agama'],c:1,e:'Sila pertama menuntut kebebasan beribadah dan toleransi.'},
+{q:'Keadilan tidak selalu berarti semua orang menerima hal yang sama karena...',a:['hak manusia berbeda nilainya','bantuan dapat disesuaikan dengan hak dan kebutuhan agar kesempatan setara','kelompok mayoritas harus mendapat lebih banyak','aturan tidak perlu berlaku'],c:1,e:'Perlakuan yang adil dapat disesuaikan dengan kebutuhan.'},
+{q:'Persatuan Indonesia tidak berarti...',a:['bekerja sama lintas kelompok','menghargai budaya daerah lain','menyeragamkan seluruh perbedaan','menolak provokasi'],c:2,e:'Persatuan merawat keberagaman, bukan menghapusnya.'},
+{q:'Musyawarah yang baik harus...',a:['mengutamakan ancaman','mendengar alasan dan memeriksa fakta','hanya memberi suara kepada pemimpin','menghindari pihak terdampak'],c:1,e:'Musyawarah memerlukan alasan, fakta, penghormatan, dan pertimbangan dampak.'},
+{q:'Contoh keadilan sosial di sekolah adalah...',a:['pembagian tugas proporsional','memilih teman dekat untuk semua peran','mengambil fasilitas untuk diri sendiri','membatasi kegiatan pada satu kelompok'],c:0,e:'Pembagian tugas proporsional mencerminkan keadilan.'},
+{q:'Ketika informasi memecah belah beredar, tindakan reflektif adalah...',a:['segera meneruskan','menambahkan komentar provokatif','memeriksa kebenarannya dan tidak ikut menyebarkan','membiarkannya menjadi bahan ejekan'],c:2,e:'Warga yang reflektif memeriksa informasi dan menjaga persatuan.'},
+{q:'Keputusan kelas yang dibuat tanpa mendengar semua pihak bertentangan terutama dengan sila...',a:['pertama','kedua','ketiga','keempat'],c:3,e:'Sila keempat menekankan musyawarah dan keterlibatan pihak terdampak.'},
+{q:'Tujuan refleksi terhadap penerapan Pancasila adalah...',a:['mencari kesalahan orang lain saja','membaca dan memperbaiki kehidupan','menghindari seluruh perbedaan','menggantikan musyawarah dengan aturan mutlak'],c:1,e:'Refleksi membantu menilai dan memperbaiki kehidupan.'}
+];
+
+function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch(e){return {...defaults};}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(state));updateProgress();updateReport();}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function esc(s){return String(s||'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));}
+function showPage(id){if(!pages.includes(id))return;document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=titles[id];currentPage=id;if(!state.visited.includes(id))state.visited.push(id);document.getElementById('sidebar').classList.remove('open');save();document.getElementById(id).scrollTop=0;}
+function updateProgress(){let done=state.visited.length/pages.length*.35+(state.casesDone?0.15:0)+(state.musDone?0.15:0)+(state.equityDone?0.1:0)+(state.quizDone?0.15:0)+(state.reflectionDone?0.1:0);let pct=Math.min(100,Math.round(done*100));document.getElementById('sideProgress').style.width=pct+'%';document.getElementById('progressText').textContent=pct+'% selesai';}
+function initUser(){document.getElementById('userName').textContent=state.name;document.getElementById('avatar').textContent=(state.name||'A').trim().charAt(0).toUpperCase();document.getElementById('reportName').textContent=state.name;document.getElementById('reportClass').textContent=state.className;}
+function applyTheme(){document.documentElement.dataset.theme=state.theme;document.getElementById('themeBtn').textContent=state.theme==='dark'?'☀️':'🌙';}
+function renderSila(i){silaIndex=i;const d=silaData[i];document.querySelectorAll('.sila-tab').forEach((b,x)=>b.classList.toggle('active',x===i));document.getElementById('silaCounter').textContent=`Sila ${i+1} dari 5`;document.getElementById('silaEmoji').textContent=d.emoji;document.getElementById('silaTag').textContent=d.tag;document.getElementById('silaTitle').textContent=d.title;document.getElementById('silaDesc').textContent=d.desc;document.getElementById('silaExamples').innerHTML=d.examples.map(x=>`<li>${x}</li>`).join('');document.getElementById('silaChallenges').innerHTML=d.challenges.map(x=>`<li>${x}</li>`).join('');}
+function initSila(){const tabs=document.getElementById('silaTabs');tabs.innerHTML=silaData.map((s,i)=>`<button class="sila-tab" data-i="${i}">${i+1}. ${s.title.split(' ')[0]}</button>`).join('');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderSila(Number(b.dataset.i));});renderSila(0);}
+function initCases(){const opts='<option value="">Pilih sila...</option>'+silaData.map((s,i)=>`<option value="${i+1}">Sila ${i+1} — ${s.title}</option>`).join('');document.getElementById('caseList').innerHTML=cases.map((c,i)=>`<div class="case-card"><div class="case-number">${i+1}</div><div><p>${c.text}</p><select class="case-select" data-i="${i}">${opts}</select><div class="feedback" id="caseFb${i}"></div></div></div>`).join('');}
+function checkCases(){let score=0,complete=true;document.querySelectorAll('.case-select').forEach(sel=>{const i=Number(sel.dataset.i),val=Number(sel.value),fb=document.getElementById('caseFb'+i);if(!val){complete=false;fb.textContent='Pilih jawaban terlebih dahulu.';fb.className='feedback wrong';return;}if(val===cases[i].answer){score++;fb.textContent='Benar. '+cases[i].why;fb.className='feedback correct';}else{fb.textContent='Belum tepat. '+cases[i].why;fb.className='feedback wrong';}});state.caseScore=score;state.casesDone=complete;document.getElementById('caseScore').textContent=`Skor: ${score}/8`;save();toast(complete?'Jawaban studi kasus diperiksa':'Masih ada jawaban kosong');}
+function resetCases(){document.querySelectorAll('.case-select').forEach(s=>s.value='');document.querySelectorAll('[id^=caseFb]').forEach(x=>{x.textContent='';x.className='feedback'});state.caseScore=0;state.casesDone=false;document.getElementById('caseScore').textContent='Skor: 0/8';save();}
+function renderMus(){document.getElementById('musSteps').innerHTML=musData.map((_,i)=>`<i class="${i<=musIndex?'on':''}"></i>`).join('');const d=musData[musIndex];document.getElementById('musScenario').innerHTML=`<small>LANGKAH ${musIndex+1} DARI 4</small><h3>${d.q}</h3><div class="option-list">${d.opts.map((o,i)=>`<button class="choice-btn" data-i="${i}">${o}</button>`).join('')}</div><div class="feedback" id="musFb"></div>`;document.getElementById('musNext').textContent=musIndex===musData.length-1?'Selesaikan Simulasi':'Lanjut →';document.getElementById('musNext').disabled=true;musSelected=null;}
+function chooseMus(i){if(musSelected!==null)return;musSelected=i;const d=musData[musIndex];document.querySelectorAll('#musScenario .choice-btn').forEach((b,x)=>{b.classList.toggle('selected',x===i);if(x===d.correct)b.classList.add('good');if(x===i&&i!==d.correct)b.classList.add('bad');b.disabled=true;});if(i===d.correct)state.musScore=Math.min(musData.length,state.musScore+1);document.getElementById('musFb').textContent=(i===d.correct?'Tepat. ':'Belum tepat. ')+d.explain;document.getElementById('musFb').className='feedback '+(i===d.correct?'correct':'wrong');document.getElementById('musScore').textContent=`Skor: ${state.musScore}/4`;document.getElementById('musNext').disabled=false;save();}
+function nextMus(){if(musSelected===null)return;if(musIndex<musData.length-1){musIndex++;renderMus();}else{state.musDone=true;save();document.getElementById('musScenario').innerHTML=`<div style="text-align:center;padding:25px"><div style="font-size:58px">🤝</div><h2>Simulasi Selesai</h2><p>Skor kamu ${state.musScore}/4. Musyawarah yang baik bukan sekadar bergantian berbicara, tetapi mendengar, memeriksa fakta, menghormati pendapat, dan menilai dampak keputusan.</p><button class="primary-btn goto" data-target="keadilan">Lanjut ke Tantangan Keadilan →</button></div>`;document.getElementById('musNext').classList.add('hidden');}}
+function chooseEquity(type){const correct=type==='equity';state.equityDone=true;state.equityCorrect=correct;document.querySelectorAll('.equity-choice').forEach(b=>{b.disabled=true;b.style.borderColor=b.dataset.equity==='equity'?'var(--ok)':(type==='equal'?'var(--bad)':'var(--border)')});const f=document.getElementById('equityFeedback');f.classList.remove('hidden');f.innerHTML=correct?'<h3 class="correct">Tepat!</h3><p>Keadilan berarti memberi dukungan sesuai kebutuhan agar semua orang memperoleh kesempatan belajar yang setara.</p>':'<h3 class="wrong">Perlu dipikirkan kembali</h3><p>Perlakuan yang sama belum tentu menghasilkan kesempatan yang setara. Teman tersebut membutuhkan penyesuaian agar dapat belajar tanpa kehilangan martabatnya.</p>';save();}
+function startQuiz(){document.getElementById('quizIntro').classList.add('hidden');document.getElementById('quizResult').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');quizIndex=0;renderQuiz();}
+function renderQuiz(){const d=quiz[quizIndex];document.getElementById('quizProgress').style.width=((quizIndex+1)/quiz.length*100)+'%';document.getElementById('quizMeta').textContent=`${quizIndex+1} / ${quiz.length}`;document.getElementById('questionText').textContent=d.q;document.getElementById('answers').innerHTML=d.a.map((x,i)=>`<button class="answer ${state.quizAnswers[quizIndex]===i?'selected':''}" data-i="${i}"><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${x}</span></button>`).join('');document.getElementById('prevQuestion').disabled=quizIndex===0;document.getElementById('nextQuestion').textContent=quizIndex===quiz.length-1?'Kumpulkan Jawaban':'Berikutnya →';}
+function nextQuiz(){if(state.quizAnswers[quizIndex]===null){toast('Pilih jawaban terlebih dahulu');return;}if(quizIndex<quiz.length-1){quizIndex++;renderQuiz();}else finishQuiz();}
+function finishQuiz(){let score=0;quiz.forEach((q,i)=>{if(state.quizAnswers[i]===q.c)score+=10});state.quizScore=score;state.quizDone=true;save();document.getElementById('quizBox').classList.add('hidden');const passed=score>=75;document.getElementById('quizResult').classList.remove('hidden');document.getElementById('quizResult').innerHTML=`<div style="font-size:64px">${passed?'🏆':'📚'}</div><h2>${passed?'Pemahaman Sangat Baik':'Terus Tingkatkan Pemahaman'}</h2><div style="font-size:46px;font-weight:950;color:var(--primary)">${score}</div><p>${passed?'Kamu telah mencapai nilai yang disarankan.':'Pelajari kembali bagian yang masih sulit, lalu ulangi evaluasi.'}</p><div style="text-align:left;max-width:760px;margin:20px auto">${quiz.map((q,i)=>`<details style="margin:8px 0;border:1px solid var(--border);border-radius:12px;padding:11px"><summary style="cursor:pointer;font-weight:800">Soal ${i+1} — ${state.quizAnswers[i]===q.c?'✅ Benar':'❌ Belum tepat'}</summary><p style="color:var(--muted);line-height:1.5">${q.e}</p></details>`).join('')}</div><button class="secondary-btn" id="retryQuiz">Ulangi Evaluasi</button>`;document.getElementById('retryQuiz').onclick=()=>{state.quizAnswers=Array(quiz.length).fill(null);state.quizDone=false;state.quizScore=0;save();startQuiz();};}
+function saveReflection(){const a=document.getElementById('ref1').value.trim(),b=document.getElementById('ref2').value.trim(),c=document.getElementById('ref3').value.trim(),commit=document.getElementById('commitCheck').checked;state.reflection={a,b,c,commit};state.reflectionDone=!!(a&&b&&c&&commit);save();toast(state.reflectionDone?'Refleksi lengkap tersimpan':'Refleksi tersimpan, tetapi belum lengkap');}
+function updateReport(){if(!document.getElementById('reportCases'))return;document.getElementById('reportCases').textContent=`${state.caseScore}/8`;document.getElementById('statusCases').textContent=state.casesDone?(state.caseScore>=6?'Tuntas':'Perlu latihan'):'Belum';document.getElementById('reportMus').textContent=`${state.musScore}/4`;document.getElementById('statusMus').textContent=state.musDone?(state.musScore>=3?'Tuntas':'Perlu latihan'):'Belum';document.getElementById('reportEquity').textContent=state.equityDone?(state.equityCorrect?'Tepat':'Belum tepat'):'Belum';document.getElementById('statusEquity').textContent=state.equityDone?(state.equityCorrect?'Tuntas':'Perlu latihan'):'Belum';document.getElementById('reportQuiz').textContent=state.quizDone?state.quizScore:'0';document.getElementById('statusQuiz').textContent=state.quizDone?(state.quizScore>=75?'Tuntas':'Remedial'):'Belum';document.getElementById('reportReflection').textContent=state.reflectionDone?'Lengkap':'Belum lengkap';document.getElementById('statusReflection').textContent=state.reflectionDone?'Tuntas':'Belum';let activity=(state.caseScore/8*25)+(state.musScore/4*20)+(state.equityCorrect?10:0)+(state.quizScore*.35)+(state.reflectionDone?10:0);let final=Math.round(activity);document.getElementById('finalScore').textContent=final;let note=final>=85?'Kamu mampu menghubungkan nilai Pancasila dengan masalah nyata dan menunjukkan sikap reflektif yang kuat.':final>=75?'Kamu telah memahami penerapan Pancasila dengan baik. Perkuat konsistensi pada aktivitas yang masih kurang.':final>0?'Pemahaman dasar mulai terbentuk. Pelajari kembali contoh, tantangan, dan prinsip musyawarah serta keadilan.':'Selesaikan aktivitas untuk memperoleh catatan capaian.';document.getElementById('achievementNote').textContent=note;}
+function exportData(){const data={judul:'Penerapan Pancasila dalam Konteks Berbangsa',nama:state.name,kelas:state.className,studiKasus:`${state.caseScore}/8`,musyawarah:`${state.musScore}/4`,keadilan:state.equityCorrect?'Tepat':'Belum tepat',evaluasi:state.quizScore,refleksi:state.reflection,waktu:new Date().toLocaleString('id-ID')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Hasil_PKN_${state.name.replace(/\s+/g,'_')}.json`;a.click();URL.revokeObjectURL(a.href);}
+
+// Events
+document.getElementById('startForm').addEventListener('submit',e=>{e.preventDefault();state.name=document.getElementById('studentName').value.trim();state.className=document.getElementById('studentClass').value;if(!state.name||!state.className)return;save();document.getElementById('welcome').classList.add('hidden');document.getElementById('app').classList.remove('hidden');initUser();showPage('beranda');});
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page);});
+document.addEventListener('click',e=>{const g=e.target.closest('.goto');if(g)showPage(g.dataset.target);});
+document.getElementById('menuToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';applyTheme();save();};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Hapus seluruh progres pembelajaran pada perangkat ini?')){localStorage.removeItem(STORAGE);location.reload();}};
+document.getElementById('checkCases').onclick=checkCases;document.getElementById('resetCases').onclick=resetCases;
+document.getElementById('musScenario').addEventListener('click',e=>{const b=e.target.closest('.choice-btn');if(b)chooseMus(Number(b.dataset.i));});document.getElementById('musNext').onclick=nextMus;
+document.querySelectorAll('.equity-choice').forEach(b=>b.onclick=()=>chooseEquity(b.dataset.equity));
+document.getElementById('startQuiz').onclick=startQuiz;document.getElementById('answers').addEventListener('click',e=>{const b=e.target.closest('.answer');if(!b)return;state.quizAnswers[quizIndex]=Number(b.dataset.i);save();renderQuiz();});document.getElementById('prevQuestion').onclick=()=>{if(quizIndex>0){quizIndex--;renderQuiz();}};document.getElementById('nextQuestion').onclick=nextQuiz;
+document.getElementById('saveReflection').onclick=saveReflection;document.getElementById('printBtn').onclick=()=>window.print();document.getElementById('exportBtn').onclick=exportData;
+
+// Init
+initSila();initCases();renderMus();applyTheme();
+if(state.name){document.getElementById('welcome').classList.add('hidden');document.getElementById('app').classList.remove('hidden');initUser();document.getElementById('ref1').value=state.reflection.a||'';document.getElementById('ref2').value=state.reflection.b||'';document.getElementById('ref3').value=state.reflection.c||'';document.getElementById('commitCheck').checked=!!state.reflection.commit;document.getElementById('caseScore').textContent=`Skor: ${state.caseScore}/8`;document.getElementById('musScore').textContent=`Skor: ${state.musScore}/4`;showPage('beranda');}
+updateProgress();updateReport();
+})();
+</script>
+</body>
+</html>
